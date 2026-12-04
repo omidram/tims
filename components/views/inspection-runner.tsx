@@ -35,7 +35,7 @@ export function InspectionRunner({ id }: { id: string }) {
   }
   const visit = inspection;
 
-  const template = TEMPLATES[visit.templateKey] ?? [];
+  const template = (TEMPLATES[visit.templateKey] ?? []).filter((item) => !tims.disabledChecks.includes(`${visit.templateKey}:${item.id}`));
   const answers = tims.answers[visit.id] ?? {};
   const submission = tims.submissions[visit.id];
   const answered = template.filter((item) => answers[item.id]?.status).length;

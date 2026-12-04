@@ -3,6 +3,7 @@ import {
   DUTY,
   SLA_HOURS,
   TEMPLATES,
+  ZONE_FIT,
   zonesOfTerminal,
 } from "@/lib/catalog";
 import type { Answer, Defect, Inspection, Notice, Priority, TimelineEvent } from "@/lib/types";
@@ -46,8 +47,8 @@ export const CURATED_DEFECTS: Defect[] = [
     reporter: "مریم کریمی",
     openedAt: "2026-12-01T11:20:00+03:30",
     dueAt: "2026-12-01T12:20:00+03:30",
-    mapX: 792,
-    mapY: 360,
+    mapX: 1210,
+    mapY: 100,
     beforeScene: "fire-panel",
     beforeCaption: "گیج فشار پایین‌تر از محدوده سبز",
     timeline: [
@@ -72,8 +73,8 @@ export const CURATED_DEFECTS: Defect[] = [
     openedAt: "2026-12-01T11:00:00+03:30",
     dueAt: "2026-12-01T12:00:00+03:30",
     respondedAt: "2026-12-01T11:18:00+03:30",
-    mapX: 786,
-    mapY: 250,
+    mapX: 1248,
+    mapY: 122,
     beforeScene: "lights-out",
     beforeCaption: "چراغ مسیر تخلیه خاموش است",
     timeline: [
@@ -95,12 +96,13 @@ export const CURATED_DEFECTS: Defect[] = [
     department: "ایمنی و آتش‌نشانی",
     contractor: DUTY["ایمنی و آتش‌نشانی"].contractor,
     assignee: "جواد اکبری",
+    collaborator: "خدمات و نظافت",
     reporter: "سارا محمدی",
     openedAt: "2026-12-01T10:10:00+03:30",
     dueAt: "2026-12-01T11:10:00+03:30",
     respondedAt: "2026-12-01T10:28:00+03:30",
-    mapX: 790,
-    mapY: 430,
+    mapX: 1224,
+    mapY: 140,
     beforeScene: "exit-block",
     beforeCaption: "پالت و ترالی در عرض مسیر تخلیه",
     timeline: [
@@ -115,7 +117,7 @@ export const CURATED_DEFECTS: Defect[] = [
     title: "توقف کاروسل شماره ۲ تحویل بار",
     description: "کاروسل ۲ از ابتدای شیفت متوقف است. پرواز ورودی روی کاروسل ۱ هدایت شده و صف تحویل بار طولانی شده است.",
     terminalId: "salam",
-    floorId: "s0",
+    floorId: "s2",
     zoneId: "s0-bag",
     equipmentId: "eq-car2",
     domain: "سالن ورودی و تحویل بار",
@@ -128,8 +130,8 @@ export const CURATED_DEFECTS: Defect[] = [
     openedAt: "2026-12-01T06:50:00+03:30",
     dueAt: "2026-12-01T10:50:00+03:30",
     respondedAt: "2026-12-01T07:20:00+03:30",
-    mapX: 520,
-    mapY: 250,
+    mapX: 740,
+    mapY: 500,
     beforeScene: "belt-stop",
     beforeCaption: "نوار متوقف و برچسب خارج از سرویس",
     timeline: [
@@ -184,8 +186,8 @@ export const CURATED_DEFECTS: Defect[] = [
     dueAt: "2026-12-01T12:15:00+03:30",
     respondedAt: "2026-12-01T08:40:00+03:30",
     repeatCount: 2,
-    mapX: 640,
-    mapY: 210,
+    mapX: 220,
+    mapY: 148,
     beforeScene: "fids",
     beforeCaption: "تصویر ثابت و نوار خطا روی سه نمایشگر",
     timeline: [
@@ -213,8 +215,8 @@ export const CURATED_DEFECTS: Defect[] = [
     dueAt: "2026-12-01T13:05:00+03:30",
     respondedAt: "2026-12-01T10:10:00+03:30",
     returns: 1,
-    mapX: 640,
-    mapY: 400,
+    mapX: 1088,
+    mapY: 146,
     beforeScene: "sign",
     beforeCaption: "تابلو خروج، چشمک‌زن روی باتری",
     correctiveNote: "لامپ تابلو تعویض شد.",
@@ -243,8 +245,8 @@ export const CURATED_DEFECTS: Defect[] = [
     dueAt: "2026-12-01T16:10:00+03:30",
     respondedAt: "2026-11-30T18:00:00+03:30",
     repeatCount: 3,
-    mapX: 340,
-    mapY: 250,
+    mapX: 860,
+    mapY: 160,
     beforeScene: "lighting-dim",
     afterScene: "lighting-ok",
     beforeCaption: "ردیف شرق، پیش از تعویض درایور",
@@ -273,8 +275,8 @@ export const CURATED_DEFECTS: Defect[] = [
     reporter: "رضا نعمتی",
     openedAt: "2026-12-01T11:32:00+03:30",
     dueAt: "2026-12-02T11:32:00+03:30",
-    mapX: 930,
-    mapY: 230,
+    mapX: 118,
+    mapY: 682,
     beforeScene: "restroom",
     beforeCaption: "جاصابونی خالی در سرویس گیت‌ها",
     timeline: [
@@ -298,8 +300,8 @@ export const CURATED_DEFECTS: Defect[] = [
     openedAt: "2026-12-01T08:00:00+03:30",
     dueAt: "2026-12-04T08:00:00+03:30",
     respondedAt: "2026-12-01T09:10:00+03:30",
-    mapX: 300,
-    mapY: 390,
+    mapX: 900,
+    mapY: 176,
     beforeScene: "chair",
     afterScene: "chair-ok",
     beforeCaption: "پارگی روکش پیش از تعویض",
@@ -438,8 +440,8 @@ export const CURATED_DEFECTS: Defect[] = [
     dueAt: "2026-12-01T10:10:00+03:30",
     respondedAt: "2026-12-01T06:40:00+03:30",
     closedAt: "2026-12-01T09:20:00+03:30",
-    mapX: 360,
-    mapY: 300,
+    mapX: 820,
+    mapY: 168,
     beforeScene: "fids",
     afterScene: "lighting-ok",
     beforeCaption: "رک صوتی با خطای زون شرق",
@@ -508,7 +510,11 @@ function buildClosedDefects(): Defect[] {
       const roll = rand();
       const terminalId = roll < 0.68 ? "salam" : roll < 0.9 ? "t1" : "cip";
       const zones = zonesOfTerminal(terminalId);
-      const zone = zones[Math.floor(rand() * zones.length)];
+      const preferred = (ZONE_FIT[sample.domain] ?? [])
+        .map((id) => zones.find((item) => item.id === id))
+        .filter((item): item is NonNullable<typeof item> => Boolean(item));
+      const pool = preferred.length ? preferred : zones;
+      const zone = pool[Math.floor(rand() * pool.length)];
       const priority = sample.department === "ایمنی و آتش‌نشانی" && roll < 0.55 ? "critical" : sample.priority;
       const sla = SLA_HOURS[priority];
       const opened = month.start + Math.floor(rand() * month.days) * 86400000 + (7 + Math.floor(rand() * 10)) * 3600000;
@@ -572,8 +578,8 @@ export const CURATED_INSPECTIONS: Inspection[] = [
   { id: "INS-1405-0410", title: "نظافت افتتاحیه سالن پذیرش", templateKey: "cleaning", domain: "نظافت و خدمات عمومی", terminalId: "salam", floorId: "s1", zoneId: "s1-checkin", inspector: "سارا محمدی", shift: "صبح", scheduledAt: "2026-12-01T07:10:00+03:30", status: "completed", progress: 100 },
   { id: "INS-1405-0411", title: "ایمنی سرویس‌های گیت", templateKey: "safety", domain: "ایمنی و آتش‌نشانی", terminalId: "salam", floorId: "s2", zoneId: "s2-wc", inspector: "مریم کریمی", shift: "صبح", scheduledAt: "2026-12-01T08:00:00+03:30", status: "completed", progress: 100 },
   { id: "INS-1405-0412", title: "بازرسی روزانه سالن ترانزیت", templateKey: "transit", domain: "سالن ترانزیت", terminalId: "salam", floorId: "s2", zoneId: "s2-transit", inspector: "سارا محمدی", shift: "صبح", scheduledAt: "2026-12-01T09:30:00+03:30", status: "in_progress", progress: 33 },
-  { id: "INS-1405-0413", title: "تأسیسات سالن تحویل بار", templateKey: "mechanical", domain: "تأسیسات مکانیکی", terminalId: "salam", floorId: "s0", zoneId: "s0-bag", inspector: "علی رضایی", shift: "صبح", scheduledAt: "2026-12-01T10:15:00+03:30", status: "in_progress", progress: 50 },
-  { id: "INS-1405-0414", title: "بازبینی مسیر خروج گیت B", templateKey: "safety", domain: "ایمنی و آتش‌نشانی", terminalId: "salam", floorId: "s2", zoneId: "s2-exit", inspector: "مریم کریمی", shift: "صبح", scheduledAt: "2026-12-01T13:30:00+03:30", status: "scheduled", progress: 0 },
+  { id: "INS-1405-0413", title: "تأسیسات سالن ورودی", templateKey: "mechanical", domain: "تأسیسات مکانیکی", terminalId: "salam", floorId: "s2", zoneId: "s0-bag", inspector: "علی رضایی", shift: "صبح", scheduledAt: "2026-12-01T10:15:00+03:30", status: "in_progress", progress: 50 },
+  { id: "INS-1405-0414", title: "بازبینی سالن اضطراری", templateKey: "safety", domain: "ایمنی و آتش‌نشانی", terminalId: "salam", floorId: "s2", zoneId: "s2-exit", inspector: "مریم کریمی", shift: "صبح", scheduledAt: "2026-12-01T13:30:00+03:30", status: "scheduled", progress: 0 },
   { id: "INS-1405-0415", title: "روشنایی سالن ترانزیت", templateKey: "electrical", domain: "تأسیسات الکتریکی", terminalId: "salam", floorId: "s2", zoneId: "s2-transit", inspector: "رضا نعمتی", shift: "عصر", scheduledAt: "2026-12-01T14:10:00+03:30", status: "scheduled", progress: 0 },
   { id: "INS-1405-0408", title: "بازدید صبح ترمینال ۱", templateKey: "cleaning", domain: "نظافت و خدمات عمومی", terminalId: "t1", floorId: "t1f", zoneId: "t1-hall", inspector: "علی رضایی", shift: "صبح", scheduledAt: "2026-12-01T07:40:00+03:30", status: "completed", progress: 100 },
   { id: "INS-1405-0409", title: "گیت‌های عصر ترمینال ۱", templateKey: "safety", domain: "ایمنی و آتش‌نشانی", terminalId: "t1", floorId: "t1f", zoneId: "t1-gates", inspector: "مریم کریمی", shift: "عصر", scheduledAt: "2026-12-01T13:00:00+03:30", status: "scheduled", progress: 0 },

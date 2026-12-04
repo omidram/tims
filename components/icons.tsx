@@ -34,6 +34,27 @@ export const Icons = {
       <path d="M9 5.5V17M15 4.5v12.5" />
     </Svg>
   ),
+  layers: (
+    <Svg>
+      <path d="M12 4 4 8l8 4 8-4-8-4z" />
+      <path d="m4 12 8 4 8-4" />
+      <path d="m4 16 8 4 8-4" />
+    </Svg>
+  ),
+  file: (
+    <Svg>
+      <path d="M7 3.5h6l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" />
+      <path d="M13 3.5V8h4M8 13h8M8 17h5" />
+    </Svg>
+  ),
+  users: (
+    <Svg>
+      <circle cx="9" cy="9" r="3" />
+      <path d="M4.5 18.5a4.5 4.5 0 0 1 9 0" />
+      <circle cx="16.5" cy="9.5" r="2.2" />
+      <path d="M16 13.2a3.8 3.8 0 0 1 3.5 3.3" />
+    </Svg>
+  ),
   chart: (
     <Svg>
       <path d="M4 19h16M7 16v-4M12 16V7M17 16v-6" />

@@ -117,6 +117,7 @@ export function DefectDetail({ id }: { id: string }) {
               <div><dt>واحد مسئول</dt><dd>{defect.department}</dd></div>
               <div><dt>پیمانکار</dt><dd>{defect.contractor}</dd></div>
               <div><dt>پاسخگو</dt><dd>{defect.assignee}</dd></div>
+              {defect.collaborator ? <div><dt>واحد همکار</dt><dd>{defect.collaborator}</dd></div> : null}
               <div><dt>ثبت‌کننده</dt><dd>{defect.reporter}</dd></div>
               <div><dt>ثبت</dt><dd>{formatJalali(defect.openedAt, true)}</dd></div>
               <div><dt>مهلت</dt><dd>{formatJalali(defect.dueAt, true)}</dd></div>
@@ -134,8 +135,9 @@ export function DefectDetail({ id }: { id: string }) {
                 <button className="btn btn-danger btn-block" type="button" onClick={() => setRejectOpen(true)}>رد رفع</button>
               </>
             ) : null}
+            {defect.status !== "closed" && defect.status !== "pending_approval" ? <button className="btn btn-ghost btn-block" type="button" onClick={() => transition(defect.id, "escalate")}>ارجاع به مدیر بالادست</button> : null}
             {defect.status === "closed" ? <p className="muted">پرونده بسته است و فقط سابقه آن قابل مشاهده است.</p> : null}
-            <p className="muted">دکمه شروع و ارسال، کار واحد مسئول را ثبت می‌کند. بستن فقط با نقش مدیر ترمینال است.</p>
+            <p className="muted">شروع و ارسال، کار واحد مسئول است. بستن فقط با تأیید مدیر ترمینال انجام می‌شود. ارجاع بالادست وقتی است که واحد در مهلت اقدام نکرده باشد.</p>
           </Panel>
         </aside>
       </div>

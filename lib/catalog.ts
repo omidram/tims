@@ -61,29 +61,48 @@ export const TERMINALS: Terminal[] = [
 ];
 
 export const FLOORS: Floor[] = [
-  { id: "s0", terminalId: "salam", name: "همکف", level: "ورودی، تحویل بار و گمرک" },
-  { id: "s1", terminalId: "salam", name: "طبقه اول", level: "پذیرش، گذرنامه و بازرسی" },
-  { id: "s2", terminalId: "salam", name: "طبقه دوم", level: "ترانزیت و گیت‌های پرواز" },
+  { id: "s2", terminalId: "salam", name: "ورودی و ترانزیت", level: "پلان مسافران ورودی و عبوری" },
+  { id: "s1", terminalId: "salam", name: "پذیرش خروجی", level: "کانتر، صف و بازرسی امنیتی" },
+  { id: "s0", terminalId: "salam", name: "تأسیسات همکف", level: "هواساز و فضاهای پشتیبان" },
   { id: "t1f", terminalId: "t1", name: "طبقه اصلی", level: "سالن عمومی و گیت" },
   { id: "cipf", terminalId: "cip", name: "طبقه تشریفات", level: "پذیرش و سالن" },
 ];
 
+export const ROLES: { id: string; name: string; access: string }[] = [
+  { id: "admin", name: "مدیر سامانه", access: "کاربران، نقش‌ها، چک‌لیست، ساختار سازمانی و تنظیمات." },
+  { id: "terminal", name: "مدیر ترمینال", access: "بازدید میدانی، ثبت نقص، ارجاع، و تأیید یا رد رفع. بستن پرونده فقط با این نقش یا بازرس تعیین‌شده." },
+  { id: "inspector", name: "بازرس ترمینال", access: "اجرای چک‌لیست، ثبت تصویر و موقعیت، و مشاهده نواقص قبلی همان محل." },
+  { id: "unit-manager", name: "مدیر واحد مسئول", access: "نواقص ارجاع‌شده به واحد، مهلت، و عملکرد کارشناسان و پیمانکار زیرمجموعه." },
+  { id: "specialist", name: "کارشناس واحد مسئول", access: "ثبت اقدام اصلاحی، تصویر بعد از رفع، و ارسال برای بررسی مجدد." },
+  { id: "contractor", name: "مدیر پیمانکار", access: "موارد ارجاعی پیمان خود، بدون دیدن پرونده واحدهای دیگر." },
+  { id: "executive", name: "مدیران ارشد", access: "سلامت ترمینال‌ها، مقایسه واحد و پیمانکار، و نواقص بحرانی باز." },
+  { id: "oversight", name: "ناظر کارفرما", access: "نظارت بر عملکرد واحدها و پیمانکاران و سوابق ممیزی." },
+];
+
 export const ZONES: Zone[] = [
-  { id: "s2-entry", terminalId: "salam", floorId: "s2", name: "ورودی هوایی", hint: "پس از بازرسی امنیتی", x: 36, y: 220, w: 150, h: 200 },
-  { id: "s2-transit", terminalId: "salam", floorId: "s2", name: "سالن ترانزیت", hint: "انتظار پیش از گیت", x: 202, y: 176, w: 268, h: 288 },
-  { id: "s2-a", terminalId: "salam", floorId: "s2", name: "گیت‌های A1 تا A6", hint: "بازوی شمالی", x: 486, y: 156, w: 246, h: 148 },
-  { id: "s2-b", terminalId: "salam", floorId: "s2", name: "گیت‌های B1 تا B6", hint: "بازوی جنوبی", x: 486, y: 336, w: 246, h: 148 },
-  { id: "s2-exit", terminalId: "salam", floorId: "s2", name: "خروج اضطراری", hint: "مسیر تخلیه گیت B", x: 748, y: 176, w: 128, h: 288, criticalArea: true },
-  { id: "s2-wc", terminalId: "salam", floorId: "s2", name: "سرویس بهداشتی", hint: "بلوک گیت‌ها", x: 890, y: 176, w: 122, h: 132 },
-  { id: "s2-shop", terminalId: "salam", floorId: "s2", name: "فضای تجاری", hint: "واحدهای انتهای سالن", x: 890, y: 324, w: 122, h: 140 },
+  { id: "s2-a", terminalId: "salam", floorId: "s2", name: "بازوی غربی", hint: "واحدهای غربی اسکله، کنار مسیر مسافر ورودی", x: 64, y: 72, w: 400, h: 150, tone: "pier" },
+  { id: "s2-transit", terminalId: "salam", floorId: "s2", name: "سالن ترانزیت", hint: "سالن انتظار عبوری روی اسکله میانی", x: 478, y: 56, w: 520, h: 166, tone: "lounge" },
+  { id: "s2-vip", terminalId: "salam", floorId: "s2", name: "VIP", hint: "سالن افراد بسیار مهم", x: 618, y: 74, w: 96, h: 56, tone: "vip" },
+  { id: "s2-cip", terminalId: "salam", floorId: "s2", name: "CIP", hint: "افراد مهم تجاری؛ جدا از ساختمان تشریفات", x: 726, y: 74, w: 96, h: 56, tone: "cip" },
+  { id: "s2-b", terminalId: "salam", floorId: "s2", name: "بازوی شرقی", hint: "واحدهای شرق اسکله، پیش از سالن اضطراری", x: 1012, y: 72, w: 148, h: 150, tone: "pier" },
+  { id: "s2-exit", terminalId: "salam", floorId: "s2", name: "سالن اضطراری", hint: "تجمع اضطراری مسافران ورودی و ترانزیت", x: 1174, y: 78, w: 112, h: 84, tone: "emergency", criticalArea: true },
+  { id: "s2-hotel", terminalId: "salam", floorId: "s2", name: "هتل ترانزیت", hint: "اقامت کوتاه مسافران عبوری", x: 1300, y: 64, w: 176, h: 150, tone: "hotel" },
+  { id: "s2-elev", terminalId: "salam", floorId: "s2", name: "آسانسور", hint: "دسترسی عمودی غرب گلویی سالن", x: 64, y: 240, w: 128, h: 72, tone: "service" },
+  { id: "s1-passport", terminalId: "salam", floorId: "s2", name: "کنترل گذرنامه", hint: "کنترل گذرنامه ورودی", x: 548, y: 240, w: 380, h: 76, tone: "passport" },
+  { id: "s2-air", terminalId: "salam", floorId: "s2", name: "دفاتر ایرلاین", hint: "دفاتر آلیتالیا، اتریش و BMI", x: 48, y: 340, w: 292, h: 148, tone: "airline" },
+  { id: "s0-bag", terminalId: "salam", floorId: "s2", name: "سالن ورودی", hint: "سالن هاشورخورده گردش مسافر ورودی و ترانزیت", x: 360, y: 340, w: 760, h: 292, tone: "hall" },
+  { id: "s2-walk", terminalId: "salam", floorId: "s2", name: "راهرو متحرک", hint: "پیاده‌روی مکانیکی شرق سالن", x: 1136, y: 340, w: 52, h: 292, tone: "walk" },
+  { id: "s2-visa", terminalId: "salam", floorId: "s2", name: "دفتر ویزا", hint: "دفتر صدور ویزای ورودی", x: 1204, y: 340, w: 272, h: 90, tone: "visa" },
+  { id: "s2-transfer", terminalId: "salam", floorId: "s2", name: "میز ترانسفر", hint: "راهنمای مسافر عبوری", x: 1204, y: 442, w: 272, h: 74, tone: "transfer" },
+  { id: "s2-shop", terminalId: "salam", floorId: "s2", name: "واحد تجاری", hint: "واحدهای تجاری شرق سالن", x: 1204, y: 528, w: 272, h: 104, tone: "retail" },
+  { id: "s0-customs", terminalId: "salam", floorId: "s2", name: "گمرک مسافری", hint: "دفاتر گمرک بار همراه", x: 48, y: 502, w: 292, h: 112, tone: "customs" },
+  { id: "s2-wc", terminalId: "salam", floorId: "s2", name: "سرویس بهداشتی", hint: "بلوک بهداشتی غرب سالن", x: 48, y: 640, w: 140, h: 84, tone: "service" },
+  { id: "s2-bank", terminalId: "salam", floorId: "s2", name: "بانک", hint: "شعبه بانک سالن ورودی", x: 200, y: 640, w: 140, h: 84, tone: "service" },
   { id: "s1-checkin", terminalId: "salam", floorId: "s1", name: "سالن پذیرش", hint: "کانتر ایرلاین‌ها", x: 40, y: 70, w: 430, h: 250 },
   { id: "s1-cuss", terminalId: "salam", floorId: "s1", name: "کیوسک CUSS", hint: "پذیرش خودکار", x: 40, y: 340, w: 200, h: 210 },
   { id: "s1-queue", terminalId: "salam", floorId: "s1", name: "مسیر صف", hint: "هدایت مسافر به کانتر", x: 258, y: 340, w: 212, h: 210 },
-  { id: "s1-security", terminalId: "salam", floorId: "s1", name: "بازرسی امنیتی", hint: "گیت بازرسی و ایکس‌ری", x: 496, y: 70, w: 250, h: 480 },
-  { id: "s1-passport", terminalId: "salam", floorId: "s1", name: "کنترل گذرنامه", hint: "خروجی بین‌الملل", x: 766, y: 70, w: 230, h: 480 },
+  { id: "s1-security", terminalId: "salam", floorId: "s1", name: "بازرسی امنیتی", hint: "گیت بازرسی و ایکس‌ری", x: 496, y: 70, w: 500, h: 480 },
   { id: "s0-arrive", terminalId: "salam", floorId: "s0", name: "ورودی پرواز ورودی", hint: "پل هوایی تا سالن", x: 36, y: 56, w: 210, h: 250 },
-  { id: "s0-bag", terminalId: "salam", floorId: "s0", name: "سالن تحویل بار", hint: "کاروسل‌های ورودی", x: 264, y: 56, w: 470, h: 360 },
-  { id: "s0-customs", terminalId: "salam", floorId: "s0", name: "گمرک", hint: "کنترل بار همراه", x: 754, y: 56, w: 246, h: 200 },
   { id: "s0-out", terminalId: "salam", floorId: "s0", name: "خروجی عمومی", hint: "ملاقات‌کنندگان", x: 754, y: 276, w: 246, h: 140 },
   { id: "s0-plant", terminalId: "salam", floorId: "s0", name: "اتاق تأسیسات", hint: "هواساز و تابلو برق", x: 36, y: 326, w: 210, h: 220 },
   { id: "t1-hall", terminalId: "t1", floorId: "t1f", name: "سالن عمومی", hint: "پذیرش و انتظار", x: 40, y: 80, w: 500, h: 460 },
@@ -95,13 +114,16 @@ export const ZONES: Zone[] = [
 ];
 
 export const EQUIPMENT: Equipment[] = [
-  { id: "eq-fids-a", name: "خوشه نمایشگر FIDS ردیف A", code: "FIDS-A-03", zoneId: "s2-a", kind: "fids", x: 600, y: 230 },
-  { id: "eq-pa", name: "زون صوتی PA ترانزیت", code: "PA-T2-04", zoneId: "s2-transit", kind: "audio", x: 330, y: 250 },
-  { id: "eq-facp", name: "پنل اعلام حریق زون ۳", code: "FACP-Z3", zoneId: "s2-exit", kind: "fire", x: 794, y: 250 },
-  { id: "eq-exit-b", name: "تابلو خروج اضطراری B4", code: "EX-B4", zoneId: "s2-b", kind: "fire", x: 620, y: 430 },
+  { id: "eq-fids-a", name: "خوشه نمایشگر FIDS بازوی غربی", code: "FIDS-A-03", zoneId: "s2-a", kind: "fids", x: 210, y: 150 },
+  { id: "eq-pa", name: "زون صوتی PA ترانزیت", code: "PA-T2-04", zoneId: "s2-transit", kind: "audio", x: 900, y: 150 },
+  { id: "eq-facp", name: "پنل اعلام حریق زون ۳", code: "FACP-Z3", zoneId: "s2-exit", kind: "fire", x: 1230, y: 128 },
+  { id: "eq-exit-b", name: "تابلو خروج سالن اضطراری", code: "EX-B4", zoneId: "s2-exit", kind: "fire", x: 1196, y: 108 },
+  { id: "eq-lift", name: "آسانسور غربی سالن ورودی", code: "ELV-W-01", zoneId: "s2-elev", kind: "lift", x: 128, y: 276 },
+  { id: "eq-esc-w", name: "پله‌برقی غربی سالن ورودی", code: "ESC-ARR-W", zoneId: "s0-bag", kind: "escalator", x: 470, y: 470 },
+  { id: "eq-esc-e", name: "پله‌برقی شرقی سالن ورودی", code: "ESC-ARR-E", zoneId: "s0-bag", kind: "escalator", x: 990, y: 470 },
   { id: "eq-esc", name: "پله‌برقی شمالی پذیرش", code: "ESC-N-01", zoneId: "s1-checkin", kind: "escalator", x: 180, y: 180 },
   { id: "eq-cuss", name: "ردیف کیوسک CUSS", code: "CUSS-12", zoneId: "s1-cuss", kind: "kiosk", x: 130, y: 440 },
-  { id: "eq-car2", name: "کاروسل شماره ۲", code: "BHS-C2", zoneId: "s0-bag", kind: "baggage", x: 470, y: 230 },
+  { id: "eq-car2", name: "کاروسل شماره ۲", code: "BHS-C2", zoneId: "s0-bag", kind: "baggage", x: 740, y: 520 },
   { id: "eq-ahu", name: "هواساز سالن ورودی", code: "AHU-A1", zoneId: "s0-plant", kind: "hvac", x: 140, y: 430 },
   { id: "eq-hvac-t1", name: "هواساز سالن ترمینال ۱", code: "AHU-T1", zoneId: "t1-hall", kind: "hvac", x: 250, y: 280 },
   { id: "eq-cip", name: "فن‌کویل سالن تشریفات", code: "FCU-CIP", zoneId: "cip-lounge", kind: "hvac", x: 560, y: 280 },
@@ -156,12 +178,26 @@ export const TEMPLATES: Record<string, CheckItem[]> = {
   ],
 };
 
+export const ZONE_FIT: Record<string, string[]> = {
+  "تأسیسات الکتریکی": ["s2-transit", "s2-a", "s2-b", "s0-bag", "s1-checkin", "t1-hall", "cip-lounge"],
+  "سیستم‌های فرودگاهی": ["s2-a", "s2-transit", "s1-cuss", "s1-checkin", "t1-hall"],
+  "نظافت و خدمات عمومی": ["s2-transit", "s0-bag", "s2-hotel", "s1-checkin", "t1-hall", "cip-lounge"],
+  "سرویس‌های بهداشتی": ["s2-wc", "t1-svc", "cip-svc"],
+  "تأسیسات مکانیکی": ["s0-bag", "s2-walk", "s2-elev", "s1-checkin", "s0-plant", "t1-hall", "cip-lounge"],
+  "دسترسی‌پذیری": ["s0-bag", "s2-transit", "s1-checkin", "t1-hall", "cip-in"],
+  "علائم و راهنمایی مسافران": ["s2-transit", "s2-a", "s1-queue", "s0-bag", "t1-gates"],
+  "ایمنی و آتش‌نشانی": ["s2-exit", "s2-transit", "s1-security", "t1-gates", "cip-in"],
+  "تجهیزات و مبلمان": ["s2-transit", "s2-hotel", "s2-vip", "t1-hall", "cip-lounge"],
+  "سالن پذیرش مسافر": ["s1-checkin", "s1-cuss", "s1-queue", "t1-hall"],
+  "سالن ورودی و تحویل بار": ["s0-bag", "t1-hall"],
+};
+
 export const TEMPLATE_OPTIONS = [
-  { key: "transit", label: "بازرسی روزانه سالن ترانزیت", domain: "سالن ترانزیت" },
-  { key: "mechanical", label: "تأسیسات تحویل بار", domain: "تأسیسات مکانیکی" },
-  { key: "safety", label: "ایمنی و مسیر خروج", domain: "ایمنی و آتش‌نشانی" },
-  { key: "electrical", label: "روشنایی و برق", domain: "تأسیسات الکتریکی" },
-  { key: "cleaning", label: "نظافت و خدمات عمومی", domain: "نظافت و خدمات عمومی" },
+  { key: "transit", label: "بازرسی روزانه سالن ترانزیت", domain: "سالن ترانزیت", cadence: "روزانه" },
+  { key: "mechanical", label: "تأسیسات سالن ورودی", domain: "تأسیسات مکانیکی", cadence: "روزانه" },
+  { key: "safety", label: "ایمنی و سالن اضطراری", domain: "ایمنی و آتش‌نشانی", cadence: "هر شیفت" },
+  { key: "electrical", label: "روشنایی و برق", domain: "تأسیسات الکتریکی", cadence: "هفتگی" },
+  { key: "cleaning", label: "نظافت و خدمات عمومی", domain: "نظافت و خدمات عمومی", cadence: "هر شیفت" },
 ];
 
 export function terminalById(id: string) {

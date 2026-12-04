@@ -20,8 +20,13 @@ const GROUPS = [
     ],
   },
   {
-    label: "مدیریت",
-    items: [{ href: "/executive", label: "نمای مدیران ارشد", icon: Icons.chart }],
+    label: "کنترل و گزارش",
+    items: [
+      { href: "/checklists", label: "چک‌لیست‌ها", icon: Icons.layers },
+      { href: "/reports", label: "گزارش‌ها", icon: Icons.file },
+      { href: "/organization", label: "ساختار و دسترسی", icon: Icons.users },
+      { href: "/executive", label: "نمای مدیران ارشد", icon: Icons.chart },
+    ],
   },
 ];
 

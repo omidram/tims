@@ -63,6 +63,7 @@ export interface Defect {
   department: string;
   contractor: string;
   assignee: string;
+  collaborator?: string;
   reporter: string;
   openedAt: string;
   dueAt: string;
@@ -152,6 +153,23 @@ export interface Floor {
   level: string;
 }
 
+export type ZoneTone =
+  | "pier"
+  | "lounge"
+  | "vip"
+  | "cip"
+  | "emergency"
+  | "hotel"
+  | "passport"
+  | "hall"
+  | "walk"
+  | "visa"
+  | "transfer"
+  | "retail"
+  | "airline"
+  | "customs"
+  | "service";
+
 export interface Zone {
   id: string;
   terminalId: string;
@@ -163,6 +181,7 @@ export interface Zone {
   w: number;
   h: number;
   criticalArea?: boolean;
+  tone?: ZoneTone;
 }
 
 export interface Equipment {
@@ -170,7 +189,7 @@ export interface Equipment {
   name: string;
   code: string;
   zoneId: string;
-  kind: "fids" | "escalator" | "baggage" | "fire" | "hvac" | "audio" | "kiosk";
+  kind: "fids" | "escalator" | "baggage" | "fire" | "hvac" | "audio" | "kiosk" | "lift";
   x: number;
   y: number;
 }

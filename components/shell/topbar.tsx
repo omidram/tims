@@ -30,7 +30,10 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
     else if (path.startsWith("/defects/")) {
       const id = path.split("/")[2];
       items.push({ href: "/defects", label: "پرونده‌های نقص" }, { label: id });
-    } else if (path === "/map") items.push({ label: "نقشه ترمینال" });
+    }     else if (path === "/map") items.push({ label: "نقشه ترمینال" });
+    else if (path === "/checklists") items.push({ label: "چک‌لیست‌ها" });
+    else if (path === "/reports") items.push({ label: "گزارش‌ها" });
+    else if (path === "/organization") items.push({ label: "ساختار و دسترسی" });
     else if (path === "/executive") items.push({ label: "نمای مدیران ارشد" });
     return items;
   }, [path]);
@@ -56,11 +59,18 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
       title: item.name,
       meta: item.code,
     }));
+    const pageHits = [
+      { href: "/map", title: "پلان ورودی و ترانزیت", meta: "نقشه" },
+      { href: "/checklists", title: "چک‌لیست‌های بازرسی", meta: "چک‌لیست" },
+      { href: "/reports", title: "گزارش عملیات", meta: "گزارش" },
+      { href: "/organization", title: "ساختار و دسترسی", meta: "نقش" },
+    ].filter((item) => `${item.title} ${item.meta}`.includes(q));
     const placeHits = [...zoneHits, ...equipHits];
     return [
       ...defectHits.map((item) => ({ ...item, group: "پرونده" })),
       ...inspectionHits.map((item) => ({ ...item, group: "بازرسی" })),
       ...placeHits.map((item) => ({ ...item, group: "مکان" })),
+      ...pageHits.map((item) => ({ ...item, group: "بخش" })),
     ];
   }, [defects, inspections, query]);
 

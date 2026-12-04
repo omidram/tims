@@ -29,6 +29,7 @@ interface State {
   offline: boolean;
   toasts: Toast[];
   seq: number;
+  disabledChecks: string[];
 }
 
 type Action =
@@ -47,7 +48,8 @@ type Action =
   | { type: "add-defect"; defect: DefectDraft }
   | { type: "note-defect"; id: string; note: string }
   | { type: "after-upload"; id: string; file: { name: string; url: string } | null }
-  | { type: "transition"; id: string; action: "assign" | "start" | "submit" | "approve" | "reject"; reason?: string };
+  | { type: "toggle-check"; id: string }
+  | { type: "transition"; id: string; action: "assign" | "start" | "submit" | "approve" | "reject" | "escalate"; reason?: string };
 
 const seed = createSeed();
 const initialState: State = {
@@ -61,6 +63,7 @@ const initialState: State = {
   offline: false,
   toasts: [],
   seq: 860,
+  disabledChecks: [],
 };
 
 function blankAnswers(templateKey: string) {
@@ -83,6 +86,7 @@ function spawnDefects(state: State, inspectionId: string) {
   const defects: Defect[] = [];
   let seq = state.seq;
   template.forEach((item) => {
+    if (state.disabledChecks.includes(`${inspection.templateKey}:${item.id}`)) return;
     const answer = answers[item.id];
     if (answer?.status !== "defect") return;
     const duty = dutyForDepartment(item.owner);
@@ -322,6 +326,13 @@ function reducer(state: State, action: Action): State {
         ...state,
         defects: state.defects.map((defect) => (defect.id === action.id ? { ...defect, correctiveNote: action.note } : defect)),
       };
+    case "toggle-check":
+      return {
+        ...state,
+        disabledChecks: state.disabledChecks.includes(action.id)
+          ? state.disabledChecks.filter((id) => id !== action.id)
+          : [...state.disabledChecks, action.id],
+      };
     case "after-upload":
       return {
         ...state,
@@ -364,6 +375,16 @@ function reducer(state: State, action: Action): State {
           timeline: [...defect.timeline, { id: `${defect.id}-ok-${at}`, at, actor: "سارا محمدی", role: "مدیر ترمینال", kind: "approved", text: "رفع نقص در محل تأیید و پرونده بسته شد." }],
         }), "پرونده با تأیید مدیر ترمینال بسته شد.");
       }
+      if (action.action === "escalate" && current.status !== "closed" && current.status !== "pending_approval") {
+        const at = new Date().toISOString();
+        return {
+          ...patchDefect(state, action.id, (defect) => ({
+            ...defect,
+            timeline: [...defect.timeline, { id: `${defect.id}-es-${at}`, at, actor: "سارا محمدی", role: "مدیر ترمینال", kind: "comment", text: "به‌دلیل عدم اقدام در مهلت، پرونده برای مدیر بالادست برجسته شد." }],
+          }), "پرونده به مدیر بالادست ارجاع شد.", "amber"),
+          notices: [notice({ tone: "amber", title: "ارجاع بالادست", body: current.title, href: `/defects/${current.id}` }), ...state.notices],
+        };
+      }
       if (action.action === "reject" && current.status === "pending_approval") {
         const reason = action.reason?.trim() ?? "";
         if (reason.length < 8) {
@@ -398,7 +419,8 @@ interface Tims extends State {
   addDefect: (defect: DefectDraft) => void;
   setCorrectiveNote: (id: string, note: string) => void;
   setAfterUpload: (id: string, file: { name: string; url: string } | null) => void;
-  transition: (id: string, action: "assign" | "start" | "submit" | "approve" | "reject", reason?: string) => void;
+  toggleCheck: (id: string) => void;
+  transition: (id: string, action: "assign" | "start" | "submit" | "approve" | "reject" | "escalate", reason?: string) => void;
 }
 
 const TimsContext = createContext<Tims | null>(null);
@@ -447,6 +469,7 @@ export function TimsProvider({ children }: { children: React.ReactNode }) {
       addDefect: (defect) => dispatch({ type: "add-defect", defect }),
       setCorrectiveNote: (id, note) => dispatch({ type: "note-defect", id, note }),
       setAfterUpload: (id, file) => dispatch({ type: "after-upload", id, file }),
+      toggleCheck: (id) => dispatch({ type: "toggle-check", id }),
       transition: (id, action, reason) => dispatch({ type: "transition", id, action, reason }),
     }),
     [state],
