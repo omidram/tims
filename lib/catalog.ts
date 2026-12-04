@@ -1,5 +1,17 @@
 import type { CheckItem, Equipment, Floor, Terminal, Zone } from "@/lib/types";
 
+export const CURRENT_USER = {
+  name: "سارا محمدی",
+  initials: "سم",
+  role: "مدیر ترمینال",
+  scope: "ترمینال سلام",
+  code: "IKAC-20418",
+  shift: "صبح",
+  shiftStart: "2026-12-01T06:00:00+03:30",
+  shiftEnd: "2026-12-01T14:00:00+03:30",
+  deputy: "رضا نعمتی",
+} as const;
+
 export const SLA_HOURS = { critical: 1, high: 4, medium: 24, low: 72 } as const;
 
 export const SLA_RULE = {

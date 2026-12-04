@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Icons } from "@/components/icons";
-import { EQUIPMENT, locationLabel, ZONES } from "@/lib/catalog";
+import { CURRENT_USER, EQUIPMENT, locationLabel, ZONES } from "@/lib/catalog";
 import { faNum, formatClock, formatJalaliLong, formatRelative } from "@/lib/format";
 import { useTims } from "@/lib/store";
 import { useNow } from "@/lib/use-now";
@@ -116,7 +116,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
             </div>
           ) : null}
         </div>
-        <span className="muted" style={{ fontSize: 12 }}>{formatJalaliLong(now)}</span>
+        <span className="clock muted">{formatJalaliLong(now)}</span>
         <div style={{ position: "relative" }}>
           <button className="icon-btn" type="button" aria-label="اعلان‌ها" onClick={() => { setNoticeOpen((value) => !value); setProfileOpen(false); }}>
             {Icons.bell}
@@ -142,22 +142,25 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           ) : null}
         </div>
         <div style={{ position: "relative" }}>
-          <button className="profile-btn" type="button" onClick={() => { setProfileOpen((value) => !value); setNoticeOpen(false); }} aria-haspopup="menu">
-            <span className="avatar">سم</span>
+          <button className="profile-btn" type="button" onClick={() => { setProfileOpen((value) => !value); setNoticeOpen(false); }} aria-haspopup="menu" aria-label={`${CURRENT_USER.name}، ${CURRENT_USER.role}`}>
+            <span className="avatar">{CURRENT_USER.initials}</span>
             <span className="profile-copy">
-              <b>سارا محمدی</b>
-              <small>مدیر ترمینال سلام</small>
+              <b>{CURRENT_USER.name}</b>
+              <small>{CURRENT_USER.scope}</small>
             </span>
+            <span className="role-chip">{CURRENT_USER.role}</span>
           </button>
           {profileOpen ? (
             <>
               <button className="popover-back" aria-label="بستن نمایه" onClick={() => setProfileOpen(false)} />
               <div className="menu-pop" role="menu">
-                <strong>سارا محمدی</strong>
-                <p className="muted">مدیر ترمینال سلام · کد <span className="ltr">IKAC-20418</span></p>
-                <p>شیفت صبح، {formatClock("2026-12-01T06:00:00+03:30")} تا {formatClock("2026-12-01T14:00:00+03:30")}</p>
-                <p className="muted">جانشین شیفت: رضا نعمتی</p>
-                <p className="muted">نشست پس از ۱۵ دقیقه عدم فعالیت بسته می‌شود. اتصال به احراز هویت سازمانی در محیط کارفرما انجام می‌شود.</p>
+                <strong>{CURRENT_USER.name}</strong>
+                <p><span className="role-chip">{CURRENT_USER.role}</span></p>
+                <p className="muted">محدوده: {CURRENT_USER.scope}</p>
+                <p className="muted">کد پرسنلی <span className="ltr">{CURRENT_USER.code}</span></p>
+                <p>شیفت {CURRENT_USER.shift}، {formatClock(CURRENT_USER.shiftStart)} تا {formatClock(CURRENT_USER.shiftEnd)}</p>
+                <p className="muted">جانشین شیفت: {CURRENT_USER.deputy}</p>
+                <p className="muted">این نقش می‌تواند رفع نقص را تأیید یا رد کند. بستن پرونده با نقش دیگری انجام نمی‌شود.</p>
               </div>
             </>
           ) : null}

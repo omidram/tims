@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icons } from "@/components/icons";
+import { CURRENT_USER } from "@/lib/catalog";
 import { terminalHealth } from "@/lib/metrics";
 import { useTims } from "@/lib/store";
 import { useNow } from "@/lib/use-now";
@@ -59,6 +60,13 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
         ))}
       </nav>
       <div className="side-foot">
+        <div className="side-user">
+          <span className="avatar">{CURRENT_USER.initials}</span>
+          <span className="side-copy">
+            <b>{CURRENT_USER.name}</b>
+            <span className="role-chip">{CURRENT_USER.role}</span>
+          </span>
+        </div>
         <div className="side-card">
           <strong>
             <i className="health-dot" style={{ background: band.tone === "green" ? "#1aa36a" : band.tone === "amber" ? "#d28a22" : band.tone === "red" ? "#d4545b" : "#7eb6e8" }} />
