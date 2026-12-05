@@ -97,9 +97,12 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <div className="search">
           <span className="search-ico">{Icons.search}</span>
           <input
+            id="global-search"
+            name="q"
             value={query}
             placeholder="جستجوی پرونده، بازدید یا محل"
             aria-label="جستجوی سراسری"
+            autoComplete="off"
             onChange={(event) => {
               setQuery(event.target.value);
               setSearchOpen(true);

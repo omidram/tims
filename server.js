@@ -44,6 +44,13 @@ function sameOriginLocation(value) {
   }
 }
 
+function rewriteHeaders(headers) {
+  if (!headers || Array.isArray(headers) || typeof headers !== "object") return;
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === "location") headers[key] = sameOriginLocation(headers[key]);
+  }
+}
+
 function prepare(req, res) {
   const origin = requestOrigin(req);
   const setHeader = res.setHeader;
@@ -52,11 +59,13 @@ function prepare(req, res) {
     return setHeader.call(this, name, value);
   };
   const writeHead = res.writeHead;
-  res.writeHead = function (...args) {
+  res.writeHead = function (status, first, second) {
+    rewriteHeaders(first);
+    rewriteHeaders(second);
     setHeader.call(this, "Access-Control-Allow-Origin", origin);
     setHeader.call(this, "Access-Control-Allow-Private-Network", "true");
     setHeader.call(this, "Vary", "Origin");
-    return writeHead.apply(this, args);
+    return writeHead.call(this, status, first, second);
   };
   setHeader.call(res, "Access-Control-Allow-Origin", origin);
   setHeader.call(res, "Access-Control-Allow-Private-Network", "true");
