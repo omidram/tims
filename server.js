@@ -4,7 +4,24 @@ if (!dev) process.env.NODE_ENV = "production";
 const { createServer } = require("http");
 const next = require("next");
 
-const requestedPort = process.env.PORT ? Number(process.env.PORT) : 0;
+function readPort(argv) {
+  let selected;
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === "-p" || arg === "--port") {
+      selected = Number(argv[index + 1]);
+      index += 1;
+    } else if (arg.startsWith("--port=")) {
+      selected = Number(arg.slice("--port=".length));
+    }
+  }
+  if (Number.isInteger(selected) && selected > 0) return selected;
+  const fromEnv = Number(process.env.PORT);
+  if (Number.isInteger(fromEnv) && fromEnv > 0) return fromEnv;
+  return 3020;
+}
+
+const requestedPort = readPort(process.argv);
 const app = next({ dev });
 const handle = app.getRequestHandler();
 
