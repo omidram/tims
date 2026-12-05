@@ -4,8 +4,8 @@ if (!dev) process.env.NODE_ENV = "production";
 const { createServer } = require("http");
 const next = require("next");
 
-const port = Number(process.env.PORT || 3000);
-const app = next({ dev, hostname: "localhost", port });
+const requestedPort = process.env.PORT ? Number(process.env.PORT) : 0;
+const app = next({ dev });
 const handle = app.getRequestHandler();
 
 function requestOrigin(req) {
@@ -47,7 +47,7 @@ function prepare(req, res) {
 }
 
 app.prepare().then(() => {
-  createServer((req, res) => {
+  const server = createServer((req, res) => {
     prepare(req, res);
     if (req.method === "OPTIONS") {
       res.statusCode = 204;
@@ -57,7 +57,10 @@ app.prepare().then(() => {
       return;
     }
     handle(req, res);
-  }).listen(port, "0.0.0.0", () => {
+  });
+  server.listen(requestedPort, "0.0.0.0", () => {
+    const address = server.address();
+    const port = address && typeof address === "object" ? address.port : requestedPort;
     console.log(`TIMS ${dev ? "dev" : "production"} http://0.0.0.0:${port}`);
   });
 });
