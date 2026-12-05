@@ -108,9 +108,13 @@ check_css() {
     echo "The page is still the development server. CSS will be blocked."
     return 1
   fi
-  css="$(printf '%s' "$html" | grep -oE '/_next/static/[^"[:space:]]+\.css' | head -n 1 || true)"
+  if printf '%s' "$html" | grep -Eq "fonts\.googleapis|fonts\.gstatic|cdnjs|jsdelivr|unpkg"; then
+    echo "The page still asks the browser for an external font or CDN."
+    return 1
+  fi
+  css="$(printf '%s' "$html" | grep -oE '/tims\.css' | head -n 1 || true)"
   if [ -z "$css" ]; then
-    echo "The homepage HTML has no production stylesheet."
+    echo "The homepage HTML does not load the local stylesheet."
     return 1
   fi
   code="$(curl -sS -o /tmp/tims-style.css -D /tmp/tims-style.headers -w "%{http_code}" "http://127.0.0.1:${PORT}${css}" || true)"
